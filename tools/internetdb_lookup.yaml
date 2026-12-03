@@ -1,0 +1,22 @@
+identity:
+  name: "internetdb_lookup"
+  author: "duong22"
+  label:
+    en_US: "InternetDB Lookup"
+description:
+  human:
+    en_US: "Fast, free lookup of an IP address in Shodan InternetDB: open ports, hostnames, CPEs, tags and known vulnerabilities. No API key required."
+  llm: "Look up an IPv4/IPv6 address in Shodan InternetDB (free, no API key, no credits). Returns open ports, hostnames, CPEs, tags and CVE IDs of known vulnerabilities. Use this first for a quick overview of an IP; use host_lookup for detailed per-service banners."
+parameters:
+  - name: ip
+    type: string
+    required: true
+    label:
+      en_US: IP address
+    human_description:
+      en_US: "The IP address to look up, e.g. 8.8.8.8"
+    llm_description: "A single IP address (e.g. 8.8.8.8). Domains are not accepted; resolve them first."
+    form: llm
+extra:
+  python:
+    source: tools/internetdb_lookup.py

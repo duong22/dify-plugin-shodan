@@ -1,0 +1,40 @@
+version: 0.1.0
+type: plugin
+author: duong22
+name: shodan
+label:
+  en_US: Shodan
+description:
+  en_US: 'Query Shodan from Dify: IP lookups (InternetDB and full host data), Shodan search, Certificate Transparency certificates and hostnames, and CVE details (CVSS, EPSS, KEV).'
+tags:
+  - search
+  - utilities
+icon: shodan.svg
+icon_dark: shodan-dark.svg
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/shodan.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: null
+created_at: 2026-10-28T15:48:04.80696119-07:00
+repo: https://github.com/duong22/dify-plugin-shodan
+contact: thaiduong.dinh@shodan.io
+network:
+  domains:
+    - internetdb.shodan.io
+    - api.shodan.io
+    - ctl.shodan.io
+    - cvedb.shodan.io
+privacy: PRIVACY.md
+verified: false

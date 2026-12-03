@@ -1,0 +1,22 @@
+identity:
+  name: "host_lookup"
+  author: "duong22"
+  label:
+    en_US: "Host Lookup"
+description:
+  human:
+    en_US: "Detailed Shodan information about an IP address: organization, ISP, ASN, country, open ports, hostnames, vulnerabilities and the product/version of each service. Requires a Shodan API key."
+  llm: "Get detailed Shodan data for one IP address: org, ISP, ASN, country, hostnames, open ports, known CVEs and a per-service list (port, transport, product, version). Requires a Shodan API key. Prefer internetdb_lookup for a quick free overview; use this when product/version details are needed."
+parameters:
+  - name: ip
+    type: string
+    required: true
+    label:
+      en_US: IP address
+    human_description:
+      en_US: "The IP address to look up, e.g. 8.8.8.8"
+    llm_description: "A single IP address (e.g. 8.8.8.8). Domains are not accepted; resolve them first."
+    form: llm
+extra:
+  python:
+    source: tools/host_lookup.py

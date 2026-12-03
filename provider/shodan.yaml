@@ -1,0 +1,34 @@
+identity:
+  author: "duong22"
+  name: "shodan"
+  label:
+    en_US: "Shodan"
+  description:
+    en_US: "Query Shodan from Dify: IP lookups (InternetDB and full host data), Shodan search, Certificate Transparency certificates and hostnames, and CVE details (CVSS, EPSS, KEV)."
+  icon: "shodan.svg"
+  icon_dark: "shodan-dark.svg"
+  tags:
+    - search
+    - utilities
+
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: Shodan API Key
+    placeholder:
+      en_US: Enter your Shodan API key (optional)
+    help:
+      en_US: Optional. Leave empty and click Save to use InternetDB, CTL Certificates and CVE Lookup. A key is only needed for Host Lookup and Search.
+    url: https://account.shodan.io/
+
+tools:
+  - tools/internetdb_lookup.yaml
+  - tools/host_lookup.yaml
+  - tools/search.yaml
+  - tools/ctl_certificates.yaml
+  - tools/cve_lookup.yaml
+extra:
+  python:
+    source: provider/shodan.py

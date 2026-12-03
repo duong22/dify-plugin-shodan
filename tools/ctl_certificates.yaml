@@ -1,0 +1,51 @@
+identity:
+  name: "ctl_certificates"
+  author: "duong22"
+  label:
+    en_US: "CTL Certificates"
+description:
+  human:
+    en_US: "Find TLS certificates (or just hostnames) issued for a domain from Certificate Transparency logs via Shodan. Certificates are deduplicated and annotated with days to expiry, expired and wildcard flags. No API key required."
+  llm: "Query Certificate Transparency logs (Shodan CTL, free, no API key) for a domain. mode=certificates returns unique certificates (subject CN, issuer, validity dates, days_to_expiry, expired, wildcard, SANs), valid ones first, plus counts. mode=hostnames returns the list of hostnames/subdomains seen in certificates, useful for subdomain discovery. Very large domains can be slow."
+parameters:
+  - name: domain
+    type: string
+    required: true
+    label:
+      en_US: Domain
+    human_description:
+      en_US: "The domain to look up, e.g. example.com"
+    llm_description: "A registered domain or hostname such as example.com (no scheme, path or wildcard needed)."
+    form: llm
+  - name: mode
+    type: select
+    required: false
+    default: certificates
+    options:
+      - value: certificates
+        label:
+          en_US: Certificates
+      - value: hostnames
+        label:
+          en_US: Hostnames only
+    label:
+      en_US: Mode
+    human_description:
+      en_US: "Return full certificate details or only the hostnames found in certificates."
+    llm_description: "'certificates' (default) for certificate details, or 'hostnames' for a list of hostnames/subdomains."
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 100
+    min: 1
+    max: 1000
+    label:
+      en_US: Limit
+    human_description:
+      en_US: "Maximum number of certificates or hostnames to return (1-1000). Totals are always computed over all results."
+    llm_description: "Maximum number of items to return (1-1000, default 100). Counts in the output always cover all results."
+    form: llm
+extra:
+  python:
+    source: tools/ctl_certificates.py

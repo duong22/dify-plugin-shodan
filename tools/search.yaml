@@ -1,0 +1,33 @@
+identity:
+  name: "search"
+  author: "duong22"
+  label:
+    en_US: "Search"
+description:
+  human:
+    en_US: "Search Shodan with a query (e.g. 'apache country:DE'). Returns the total number of results and a compact summary of each match. Requires a Shodan API key. Warning: queries with filters and any page beyond 1 consume Shodan query credits."
+  llm: "Search Shodan for internet-exposed services using Shodan query syntax (e.g. 'product:nginx country:US', 'port:3389 org:\"Example\"'). Returns total result count and, per match: ip, org, isp, asn, country, hostnames, vulns, port, transport, product, version. 100 matches per page. Requires a Shodan API key. WARNING: this consumes Shodan query credits (filtered queries and pages beyond 1), so only call it when needed and avoid paging unless asked."
+parameters:
+  - name: query
+    type: string
+    required: true
+    label:
+      en_US: Query
+    human_description:
+      en_US: "Shodan search query, e.g. 'nginx country:US' or 'port:22 org:\"Example Inc\"'"
+    llm_description: "Shodan search query using Shodan filter syntax (e.g. product:, port:, country:, org:, hostname:, net:, vuln:)."
+    form: llm
+  - name: page
+    type: number
+    required: false
+    default: 1
+    min: 1
+    label:
+      en_US: Page
+    human_description:
+      en_US: "Result page (100 results per page). Each page beyond 1 uses a query credit."
+    llm_description: "Result page number, starting at 1 (100 results per page). Leave at 1 unless more results are explicitly needed; each additional page costs a query credit."
+    form: llm
+extra:
+  python:
+    source: tools/search.py

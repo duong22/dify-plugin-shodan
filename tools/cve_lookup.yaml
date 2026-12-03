@@ -1,0 +1,22 @@
+identity:
+  name: "cve_lookup"
+  author: "duong22"
+  label:
+    en_US: "CVE Lookup"
+description:
+  human:
+    en_US: "Look up a CVE in Shodan CVEDB: summary, CVSS score, EPSS exploit probability and CISA KEV (known exploited) status. No API key required."
+  llm: "Get details for a single CVE ID from Shodan CVEDB (free, no API key): summary, publish date, CVSS score/version, EPSS probability and percentile, whether it is in the CISA Known Exploited Vulnerabilities (KEV) catalog, ransomware use, and up to 10 references. Use it to assess the severity of CVEs returned by internetdb_lookup or host_lookup."
+parameters:
+  - name: cve_id
+    type: string
+    required: true
+    label:
+      en_US: CVE ID
+    human_description:
+      en_US: "The CVE identifier, e.g. CVE-2021-44228"
+    llm_description: "A single CVE identifier in the form CVE-YYYY-NNNN (e.g. CVE-2021-44228)."
+    form: llm
+extra:
+  python:
+    source: tools/cve_lookup.py
